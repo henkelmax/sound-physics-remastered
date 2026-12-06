@@ -3,23 +3,24 @@ package com.sonicether.soundphysics.config.blocksound;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.*;
-
 import javax.annotation.Nullable;
 
 import com.sonicether.soundphysics.Loggers;
-
 import com.sonicether.soundphysics.config.ConfigUtils;
 import de.maxhenkel.configbuilder.CommentedProperties;
 import de.maxhenkel.configbuilder.CommentedPropertyConfig;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class BlockSoundConfigBase extends CommentedPropertyConfig {
+
+    @Nullable
+    private static List<ResourceKey<BlockSoundSet>> vanillaBlockSoundSets;
 
     private Map<BlockDefinition, Float> configMap;
 
@@ -28,7 +29,7 @@ public abstract class BlockSoundConfigBase extends CommentedPropertyConfig {
     @Nullable
     private Map<Block, Float> blockCache;
     @Nullable
-    private Map<SoundType, Float> soundTypeCache;
+    private Map<ResourceKey<BlockSoundSet>, Float> blockSoundSetCache;
 
     public BlockSoundConfigBase(Path path) {
         super(new CommentedProperties(false));
@@ -77,7 +78,7 @@ public abstract class BlockSoundConfigBase extends CommentedPropertyConfig {
         if (blockDefinition != null) {
             return blockDefinition;
         }
-        blockDefinition = BlockSoundTypeDefinition.fromConfigString(configString);
+        blockDefinition = BlockSoundSetDefinition.fromConfigString(configString);
         return blockDefinition;
     }
 
@@ -88,8 +89,8 @@ public abstract class BlockSoundConfigBase extends CommentedPropertyConfig {
         properties.setHeaderComments(List.of(
                 "Values for blocks can be defined as follows:",
                 "",
-                "By sound type:",
-                "WOOD=1.0",
+                "By block sound set:",
+                "@minecraft\\:wood=1.0",
                 "",
                 "By block tag:",
                 "\\#minecraft\\:logs=1.0",
@@ -122,35 +123,21 @@ public abstract class BlockSoundConfigBase extends CommentedPropertyConfig {
             return value;
         }
         for (Map.Entry<TagKey<Block>, Float> entry : getBlockTags().entrySet()) {
-            if (isTagIn(entry.getKey(), blockState.getBlock())) {
+            if (blockState.is(entry.getKey())) {
                 return entry.getValue();
             }
         }
-        value = getSoundTypes().get(blockState.getSoundType());
+        value = blockState.getSounds().map(key -> getBlockSoundSet().get(key)).orElse(null);
         if (value != null) {
             return value;
         }
         return getDefaultValue();
     }
 
-    public static <T> boolean isTagIn(TagKey<T> tagKey, T entry) {
-        Optional<? extends Registry<?>> registryOptional = BuiltInRegistries.REGISTRY.getOptional(tagKey.registry().identifier());
-        if (registryOptional.isPresent()) {
-            if (tagKey.isFor(registryOptional.get().key())) {
-                Registry<T> registry = (Registry<T>) registryOptional.get();
-                Optional<ResourceKey<T>> maybeKey = registry.getResourceKey(entry);
-                if (maybeKey.isPresent()) {
-                    return registry.getOrThrow(maybeKey.get()).is(tagKey);
-                }
-            }
-        }
-        return false;
-    }
-
     private void invalidateCaches() {
         blockTagCache = null;
         blockCache = null;
-        soundTypeCache = null;
+        blockSoundSetCache = null;
     }
 
     private Map<TagKey<Block>, Float> getBlockTags() {
@@ -177,16 +164,16 @@ public abstract class BlockSoundConfigBase extends CommentedPropertyConfig {
         return blockCache;
     }
 
-    private Map<SoundType, Float> getSoundTypes() {
-        if (soundTypeCache == null) {
-            soundTypeCache = new LinkedHashMap<>();
+    private Map<ResourceKey<BlockSoundSet>, Float> getBlockSoundSet() {
+        if (blockSoundSetCache == null) {
+            blockSoundSetCache = new LinkedHashMap<>();
             for (Map.Entry<BlockDefinition, Float> entry : configMap.entrySet()) {
-                if (entry.getKey() instanceof BlockSoundTypeDefinition def) {
-                    soundTypeCache.put(def.getSoundType(), entry.getValue());
+                if (entry.getKey() instanceof BlockSoundSetDefinition def) {
+                    blockSoundSetCache.put(def.getBlockSoundSet(), entry.getValue());
                 }
             }
         }
-        return soundTypeCache;
+        return blockSoundSetCache;
     }
 
     public BlockSoundConfigBase setBlockDefinitionValue(BlockDefinition blockDefinition, float value) {
@@ -199,8 +186,15 @@ public abstract class BlockSoundConfigBase extends CommentedPropertyConfig {
 
     public abstract Float getDefaultValue();
 
-    protected static void putSoundType(Map<BlockDefinition, Float> map, SoundType soundType, float value) {
-        map.put(new BlockSoundTypeDefinition(soundType), value);
+    protected static List<ResourceKey<BlockSoundSet>> getVanillaBlockSoundSets() {
+        if (vanillaBlockSoundSets == null) {
+            vanillaBlockSoundSets = VanillaRegistries.createWorldLookup().lookupOrThrow(Registries.BLOCK_SOUND_SET).listElementIds().toList();
+        }
+        return vanillaBlockSoundSets;
+    }
+
+    protected static void putSoundType(Map<BlockDefinition, Float> map, ResourceKey<BlockSoundSet> blockSoundSet, float value) {
+        map.put(new BlockSoundSetDefinition(blockSoundSet), value);
     }
 
 }

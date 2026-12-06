@@ -1,1 +1,1 @@
-- Fixed crash with newer NeoForge versions
+- Updated to 26.4

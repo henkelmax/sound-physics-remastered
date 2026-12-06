@@ -413,10 +413,10 @@ public class SoundPhysics {
 
                     float reflectionDelay = (float) Math.max(totalRayDistance, 0D) * 0.12F * blockReflectivity;
 
-                    float cross0 = 1F - Mth.clamp(Math.abs(reflectionDelay - 0F), 0F, 1F);
-                    float cross1 = 1F - Mth.clamp(Math.abs(reflectionDelay - 1F), 0F, 1F);
-                    float cross2 = 1F - Mth.clamp(Math.abs(reflectionDelay - 2F), 0F, 1F);
-                    float cross3 = Mth.clamp(reflectionDelay - 2F, 0F, 1F);
+                    float cross0 = 1F - Math.clamp(Math.abs(reflectionDelay - 0F), 0F, 1F);
+                    float cross1 = 1F - Math.clamp(Math.abs(reflectionDelay - 1F), 0F, 1F);
+                    float cross2 = 1F - Math.clamp(Math.abs(reflectionDelay - 2F), 0F, 1F);
+                    float cross3 = Math.clamp(reflectionDelay - 2F, 0F, 1F);
 
                     sendGain0 += cross0 * energyTowardsPlayer * 6.4F * rcpTotalRays;
                     sendGain1 += cross1 * energyTowardsPlayer * 12.8F * rcpTotalRays;
@@ -447,10 +447,10 @@ public class SoundPhysics {
 
         Loggers.logEnvironment("Shared airspace: {} ({})", sharedAirspace, audioDirection.getSharedAirspaces());
 
-        float sharedAirspaceWeight0 = Mth.clamp(sharedAirspace / 20F, 0F, 1F);
-        float sharedAirspaceWeight1 = Mth.clamp(sharedAirspace / 15F, 0F, 1F);
-        float sharedAirspaceWeight2 = Mth.clamp(sharedAirspace / 10F, 0F, 1F);
-        float sharedAirspaceWeight3 = Mth.clamp(sharedAirspace / 10F, 0F, 1F);
+        float sharedAirspaceWeight0 = Math.clamp(sharedAirspace / 20F, 0F, 1F);
+        float sharedAirspaceWeight1 = Math.clamp(sharedAirspace / 15F, 0F, 1F);
+        float sharedAirspaceWeight2 = Math.clamp(sharedAirspace / 10F, 0F, 1F);
+        float sharedAirspaceWeight3 = Math.clamp(sharedAirspace / 10F, 0F, 1F);
 
         sendCutoff0 = (float) Math.exp(-occlusionAccumulation * absorptionCoeff * 1F) * (1F - sharedAirspaceWeight0) + sharedAirspaceWeight0;
         sendCutoff1 = (float) Math.exp(-occlusionAccumulation * absorptionCoeff * 1F) * (1F - sharedAirspaceWeight1) + sharedAirspaceWeight1;
@@ -471,10 +471,10 @@ public class SoundPhysics {
             sendGain3 *= (float) Math.pow(bounceReflectivityRatio[3], 4D);
         }
 
-        sendGain0 = Mth.clamp(sendGain0, 0F, 1F);
-        sendGain1 = Mth.clamp(sendGain1, 0F, 1F);
-        sendGain2 = Mth.clamp(sendGain2 * 1.05F - 0.05F, 0F, 1F);
-        sendGain3 = Mth.clamp(sendGain3 * 1.05F - 0.05F, 0F, 1F);
+        sendGain0 = Math.clamp(sendGain0, 0F, 1F);
+        sendGain1 = Math.clamp(sendGain1, 0F, 1F);
+        sendGain2 = Math.clamp(sendGain2 * 1.05F - 0.05F, 0F, 1F);
+        sendGain3 = Math.clamp(sendGain3 * 1.05F - 0.05F, 0F, 1F);
 
         sendGain0 *= (float) Math.pow(sendCutoff0, 0.1D);
         sendGain1 *= (float) Math.pow(sendCutoff1, 0.1D);

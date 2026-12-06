@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
+import net.minecraft.CrashReportUtil;
 import net.minecraft.ReportedException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -103,7 +104,7 @@ public class ClonedLevelChunk extends ChunkAccess {
             CrashReportCategory crashReportCategory = crashReport.addCategory("Chunk Section Get");
 
             crashReportCategory.setDetail("Location", () -> {
-                return CrashReportCategory.formatLocation(this, blockPos.getX(), blockPos.getY(), blockPos.getZ());
+                return CrashReportUtil.formatLocation(this, blockPos.getX(), blockPos.getY(), blockPos.getZ());
             });
 
             throw new ReportedException(crashReport);

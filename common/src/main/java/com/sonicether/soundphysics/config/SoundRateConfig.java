@@ -7,6 +7,7 @@ import de.maxhenkel.configbuilder.CommentedPropertyConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
@@ -111,7 +112,7 @@ public class SoundRateConfig extends CommentedPropertyConfig {
         map.put(SoundEvents.WEATHER_RAIN.location(), 0);
         map.put(SoundEvents.WEATHER_RAIN_ABOVE.location(), 0);
         map.put(SoundEvents.LIGHTNING_BOLT_THUNDER.location(), 0);
-        SoundEvents.GOAT_HORN_SOUND_VARIANTS.forEach(r -> map.put(r.key().identifier(), 0));
+        SoundEvents.GOAT_HORN_SOUND_VARIANTS.forEach(r -> map.put(r.unwrap().map(ResourceKey::identifier, SoundEvent::location), 0));
 
         return map;
     }

@@ -193,8 +193,16 @@ public abstract class BlockSoundConfigBase extends CommentedPropertyConfig {
         return vanillaBlockSoundSets;
     }
 
-    protected static void putSoundType(Map<BlockDefinition, Float> map, ResourceKey<BlockSoundSet> blockSoundSet, float value) {
+    protected static void putBlockSoundSet(Map<BlockDefinition, Float> map, ResourceKey<BlockSoundSet> blockSoundSet, float value) {
         map.put(new BlockSoundSetDefinition(blockSoundSet), value);
+    }
+
+    protected static void putTag(Map<BlockDefinition, Float> map, TagKey<Block> tag, float value) {
+        map.put(new BlockTagDefinition(tag), value);
+    }
+
+    protected static void putBlock(Map<BlockDefinition, Float> map, Block block, float value) {
+        map.put(new BlockIdDefinition(block), value);
     }
 
 }

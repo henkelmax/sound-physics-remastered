@@ -2,7 +2,6 @@ package com.sonicether.soundphysics.config;
 
 import com.sonicether.soundphysics.SoundPhysicsMod;
 import com.sonicether.soundphysics.config.blocksound.BlockDefinition;
-import com.sonicether.soundphysics.config.blocksound.BlockIdDefinition;
 import com.sonicether.soundphysics.config.blocksound.BlockSoundConfigBase;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Blocks;
@@ -21,40 +20,49 @@ public class OcclusionConfig extends BlockSoundConfigBase {
     @Override
     public void addDefaults(Map<BlockDefinition, Float> map) {
         for (ResourceKey<BlockSoundSet> type : getVanillaBlockSoundSets()) {
-            putSoundType(map, type, SoundPhysicsMod.CONFIG.defaultBlockOcclusionFactor.get());
+            putBlockSoundSet(map, type, SoundPhysicsMod.CONFIG.defaultBlockOcclusionFactor.get());
         }
 
-        putSoundType(map, BlockSoundSets.WOOL, 1.5F);
-        putSoundType(map, BlockSoundSets.MOSS, 0.75F);
-        putSoundType(map, BlockSoundSets.HONEY_BLOCK, 0.5F);
-        putSoundType(map, BlockSoundSets.GLASS, 0.1F);
-        putSoundType(map, BlockSoundSets.SNOW, 0.1F);
-        putSoundType(map, BlockSoundSets.POWDER_SNOW, 0.1F);
-        putSoundType(map, BlockSoundSets.BAMBOO, 0.1F);
-        putSoundType(map, BlockSoundSets.BAMBOO_SAPLING, 0.1F);
-        putSoundType(map, BlockSoundSets.WET_GRASS, 0.1F);
-        putSoundType(map, BlockSoundSets.MOSS_CARPET, 0.1F);
-        putSoundType(map, BlockSoundSets.WEEPING_VINES, 0F);
-        putSoundType(map, BlockSoundSets.VINE, 0F);
-        putSoundType(map, BlockSoundSets.SWEET_BERRY_BUSH, 0F);
-        putSoundType(map, BlockSoundSets.SPORE_BLOSSOM, 0F);
-        putSoundType(map, BlockSoundSets.SMALL_DRIPLEAF, 0F);
-        putSoundType(map, BlockSoundSets.ROOTS, 0F);
-        putSoundType(map, BlockSoundSets.POINTED_DRIPSTONE, 0F);
-        putSoundType(map, BlockSoundSets.SCAFFOLDING, 0F);
-        putSoundType(map, BlockSoundSets.GLOW_LICHEN, 0F);
-        putSoundType(map, BlockSoundSets.CROP, 0F);
-        putSoundType(map, BlockSoundSets.FUNGUS, 0F);
-        putSoundType(map, BlockSoundSets.LILY_PAD, 0F);
-        putSoundType(map, BlockSoundSets.LARGE_AMETHYST_BUD, 0F);
-        putSoundType(map, BlockSoundSets.MEDIUM_AMETHYST_BUD, 0F);
-        putSoundType(map, BlockSoundSets.SMALL_AMETHYST_BUD, 0F);
-        putSoundType(map, BlockSoundSets.LADDER, 0F);
-        putSoundType(map, BlockSoundSets.CHAIN, 0F);
+        putBlockSoundSet(map, BlockSoundSets.WOOL, 1.5F);
+        putBlockSoundSet(map, BlockSoundSets.MOSS, 0.75F);
+        putBlockSoundSet(map, BlockSoundSets.HONEY_BLOCK, 0.5F);
+        putBlockSoundSet(map, BlockSoundSets.GLASS, 0.1F);
+        putBlockSoundSet(map, BlockSoundSets.SNOW, 0.1F);
+        putBlockSoundSet(map, BlockSoundSets.POWDER_SNOW, 0.1F);
+        putBlockSoundSet(map, BlockSoundSets.BAMBOO, 0.1F);
+        putBlockSoundSet(map, BlockSoundSets.BAMBOO_SAPLING, 0.1F);
+        putBlockSoundSet(map, BlockSoundSets.WET_GRASS, 0.1F);
+        putBlockSoundSet(map, BlockSoundSets.MOSS_CARPET, 0.1F);
+        putBlockSoundSet(map, BlockSoundSets.WEEPING_VINES, 0F);
+        putBlockSoundSet(map, BlockSoundSets.VINE, 0F);
+        putBlockSoundSet(map, BlockSoundSets.SWEET_BERRY_BUSH, 0F);
+        putBlockSoundSet(map, BlockSoundSets.SPORE_BLOSSOM, 0F);
+        putBlockSoundSet(map, BlockSoundSets.SMALL_DRIPLEAF, 0F);
+        putBlockSoundSet(map, BlockSoundSets.ROOTS, 0F);
+        putBlockSoundSet(map, BlockSoundSets.POINTED_DRIPSTONE, 0F);
+        putBlockSoundSet(map, BlockSoundSets.SCAFFOLDING, 0F);
+        putBlockSoundSet(map, BlockSoundSets.GLOW_LICHEN, 0F);
+        putBlockSoundSet(map, BlockSoundSets.CROP, 0F);
+        putBlockSoundSet(map, BlockSoundSets.FUNGUS, 0F);
+        putBlockSoundSet(map, BlockSoundSets.LILY_PAD, 0F);
+        putBlockSoundSet(map, BlockSoundSets.LARGE_AMETHYST_BUD, 0F);
+        putBlockSoundSet(map, BlockSoundSets.MEDIUM_AMETHYST_BUD, 0F);
+        putBlockSoundSet(map, BlockSoundSets.SMALL_AMETHYST_BUD, 0F);
+        putBlockSoundSet(map, BlockSoundSets.LADDER, 0F);
+        putBlockSoundSet(map, BlockSoundSets.CHAIN, 0F);
+        putBlockSoundSet(map, BlockSoundSets.SPONGE, 1.5F);
+        putBlockSoundSet(map, BlockSoundSets.WET_SPONGE, 1.5F);
+        putBlockSoundSet(map, BlockSoundSets.SCULK, 1.25F);
+        putBlockSoundSet(map, BlockSoundSets.COPPER_GRATE, 0.1F);
+        putBlockSoundSet(map, BlockSoundSets.AMETHYST_CLUSTER, 0F);
+        putBlockSoundSet(map, BlockSoundSets.BIG_DRIPLEAF, 0F);
+        putBlockSoundSet(map, BlockSoundSets.ICE_CRYSTAL, 0F);
+        putBlockSoundSet(map, BlockSoundSets.ICICLE, 0F);
+        putBlockSoundSet(map, BlockSoundSets.SULFUR_SPIKE, 0F);
 
-        map.put(new BlockIdDefinition(Blocks.WATER), 0.25F);
-        map.put(new BlockIdDefinition(Blocks.LAVA), 0.75F);
-        map.put(new BlockIdDefinition(Blocks.JUKEBOX), 0F);
+        putBlock(map, Blocks.WATER, 0.25F);
+        putBlock(map, Blocks.LAVA, 0.75F);
+        putBlock(map, Blocks.JUKEBOX, 0F);
     }
 
     @Override

@@ -1,1 +1,1 @@
-- Fixed crash with newer NeoForge versions
+- Fixed lag caused by profiler

@@ -1,0 +1,1 @@
+- Fixed lag caused by profiler

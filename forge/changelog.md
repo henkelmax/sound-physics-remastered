@@ -1,1 +1,2 @@
 - Updated to 26.4
+- Fixed lag caused by profiler

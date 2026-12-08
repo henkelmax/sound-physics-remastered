@@ -27,7 +27,7 @@ public class TaskProfiler {
     }
 
     public void addDuration(double duration) {
-        if (durations.size() == TASK_RING_BUFFER_SIZE) {
+        while (durations.size() >= TASK_RING_BUFFER_SIZE) {
             durations.poll();
         }
 

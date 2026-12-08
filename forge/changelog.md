@@ -1,4 +1,1 @@
-- Don't process relative sounds and remove 0, 0, 0 position check
-- Updated Simplified Chinese translation
-- Updated Traditional Chinese translation
-- Added Ukrainian translation
+- Fixed lag caused by profiler
